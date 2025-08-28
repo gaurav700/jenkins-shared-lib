@@ -1,0 +1,21 @@
+@Library("Shared") _
+pipeline {
+    agent { label "linux && docker" }
+
+    stages {
+        stage('Hello') {
+            steps{
+                script{
+                    hello()
+                }
+            }
+        }
+        stage('Create Folder') {
+            steps {
+              script{
+                makeDir()
+              }
+            }
+        }
+    }
+}
